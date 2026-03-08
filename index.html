@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kody 🐾</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #fff;
+      padding: 40px 20px;
+    }
+    .container { max-width: 700px; margin: 0 auto; }
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      margin-bottom: 24px;
+    }
+    .header {
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+    .paw-bg { position: absolute; top: 10px; right: 20px; font-size: 80px; opacity: 0.15; }
+    .hero-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255,255,255,0.6);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      margin: 0 auto 16px;
+      display: block;
+    }
+    .name { font-size: 48px; font-weight: bold; color: #1a1a2e; }
+    .tagline { color: #1a1a2e; opacity: 0.8; font-style: italic; margin-top: 6px; font-size: 16px; }
+    .body { padding: 32px; }
+    .section { margin-bottom: 28px; }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: #ffd200; margin-bottom: 12px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 16px; border: 1px solid rgba(255,255,255,0.08); }
+    .stat-label { font-size: 11px; color: #aaa; margin-bottom: 4px; }
+    .stat-value { font-size: 18px; font-weight: bold; color: #fff; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { background: rgba(247,151,30,0.2); border: 1px solid rgba(247,151,30,0.4); color: #ffd200; padding: 6px 14px; border-radius: 20px; font-size: 13px; }
+    .tag.fear { background: rgba(100,100,255,0.2); border-color: rgba(100,100,255,0.4); color: #aaaaff; }
+    .bio { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 18px; line-height: 1.7; color: #ccc; border-left: 3px solid #ffd200; font-size: 15px; }
+    .birthday-countdown { background: linear-gradient(135deg, rgba(247,151,30,0.15), rgba(255,210,0,0.1)); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid rgba(247,151,30,0.3); }
+    #age-display { font-size: 28px; font-weight: bold; color: #ffd200; }
+    #next-bday { font-size: 13px; color: #aaa; margin-top: 4px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; cursor: pointer; transition: transform 0.2s, opacity 0.2s; border: 2px solid rgba(255,255,255,0.08); }
+    .gallery img:hover { transform: scale(1.04); opacity: 0.9; }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 999; justify-content: center; align-items: center; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 16px; box-shadow: 0 0 60px rgba(0,0,0,0.8); }
+    .lightbox-close { position: fixed; top: 20px; right: 30px; font-size: 40px; color: #fff; cursor: pointer; z-index: 1000; }
+    .footer { text-align: center; padding: 20px; border-top: 1px solid rgba(255,255,255,0.08); color: #555; font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div class="paw-bg">🐾</div>
+      <img class="hero-photo" src="kody1.jpg" alt="Kody">
+      <div class="name">Kody</div>
+      <div class="tagline">"Born wild in Alaska. Living his best life."</div>
+    </div>
+    <div class="body">
+
+      <div class="section">
+        <div class="section-title">🎂 Age</div>
+        <div class="birthday-countdown">
+          <div id="age-display">—</div>
+          <div id="next-bday">—</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📋 Stats</div>
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-label">Breed</div><div class="stat-value">Lab × Aussie</div></div>
+          <div class="stat"><div class="stat-label">Birthplace</div><div class="stat-value">Alaska 🏔️</div></div>
+          <div class="stat"><div class="stat-label">Birthday</div><div class="stat-value">Feb 10, 2014</div></div>
+          <div class="stat"><div class="stat-label">Personality</div><div class="stat-value">Playful & Happy</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📖 Bio</div>
+        <div class="bio">
+          Kody is a Lab-Aussie mix born in the wilds of Alaska on February 10, 2014. He carries the boundless energy of the Australian Shepherd and the loyal heart of the Labrador. That signature white stripe on his forehead is his trademark — you'd recognize him anywhere. Whether he's sprinting after deer, hauling a tennis ball through the snow, or melting into the couch, Kody does everything at full speed and full heart. The only thing that stops him cold? A thunderstorm. ⛈️
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🎯 Favorite Activities</div>
+        <div class="tags">
+          <span class="tag">🦌 Chasing Deer</span>
+          <span class="tag">🦊 Hunting Foxes</span>
+          <span class="tag">🦝 Stalking Raccoons</span>
+          <span class="tag">🎾 Tennis Ball</span>
+          <span class="tag">❄️ Snow Days</span>
+          <span class="tag">🛋️ Couch Naps</span>
+          <span class="tag">🍗 Chicken</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">😨 Known Weaknesses</div>
+        <div class="tags">
+          <span class="tag fear">⛈️ Thunderstorms</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">📸 Photo Gallery</div>
+        <div class="gallery">
+          <img src="kody1.jpg" onclick="openLight(this.src)">
+          <img src="kody2.jpg" onclick="openLight(this.src)">
+          <img src="kody3.jpg" onclick="openLight(this.src)">
+          <img src="kody4.jpg" onclick="openLight(this.src)">
+          <img src="kody5.jpg" onclick="openLight(this.src)">
+          <img src="kody6.jpg" onclick="openLight(this.src)">
+          <img src="kody7.jpg" onclick="openLight(this.src)">
+          <img src="kody8.jpg" onclick="openLight(this.src)">
+          <img src="kody9.jpg" onclick="openLight(this.src)">
+        </div>
+      </div>
+
+    </div>
+    <div class="footer">Kody • Est. 2014 • Good Boy Since Day One 🐾</div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLight()">
+  <span class="lightbox-close">✕</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<script>
+  function updateAge() {
+    const bday = new Date('2014-02-10');
+    const now = new Date();
+    let years = now.getFullYear() - bday.getFullYear();
+    let months = now.getMonth() - bday.getMonth();
+    if (months < 0) { years--; months += 12; }
+    if (now.getDate() < bday.getDate()) months--;
+    document.getElementById('age-display').textContent = years + ' years, ' + months + ' months old';
+    const nextBday = new Date(now.getFullYear(), 1, 10);
+    if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
+    const days = Math.ceil((nextBday - now) / (1000 * 60 * 60 * 24));
+    document.getElementById('next-bday').textContent = '🎂 Next birthday in ' + days + ' days';
+  }
+  function openLight(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLight() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+  updateAge();
+</script>
+</body>
+</html>
